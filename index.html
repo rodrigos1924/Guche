@@ -138,6 +138,38 @@ footer img{width:120px}
 }
 @media(max-width:360px){.dialog{padding:13px;grid-template-columns:82px minmax(0,1fr);column-gap:11px}.modal-img{height:92px}.modal h3{font-size:23px;margin-right:20px}.modal-country{padding-right:20px}}
 
+/* GUCHE — carta complementaria integrada con el globo */
+.world-menu-layout{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.86fr) minmax(300px,1fr);gap:clamp(20px,3vw,48px);align-items:center}
+.world-menu-layout .globe-shell{width:100%;height:clamp(460px,45vw,620px);max-width:100%;margin:0}
+.world-menu-layout .complementary-menu{width:100%;max-width:none;display:block;margin:0;padding:0 0 0 clamp(20px,2.4vw,36px);border:0;border-left:1px solid var(--line);align-self:center}
+.world-menu-layout .menu-category{padding:18px 0;border:0;border-bottom:1px solid var(--line)}
+.world-menu-layout .menu-category:first-child{padding-top:0}
+.world-menu-layout .menu-category:last-child{padding-bottom:0;border-bottom:0}
+.world-menu-layout .menu-category h3{margin:0 0 14px;font-size:23px;line-height:1.15;letter-spacing:-.03em}
+.world-menu-layout .menu-category ul{gap:12px}
+.dish-name{display:block;color:var(--ink);font-size:15px;font-weight:600;line-height:1.3}
+.dish-desc{margin:4px 0 0;color:#a8a39b;font-size:13.5px;line-height:1.43;font-weight:400}
+@media(min-width:901px) and (max-width:1100px){
+ .world-menu-layout{gap:14px;grid-template-columns:minmax(0,1.65fr) minmax(295px,1fr)}
+ .world-menu-layout .complementary-menu{padding-left:22px}
+}
+@media(max-width:900px){
+ .world-menu-layout{display:block;max-width:760px}
+ .world-menu-layout .globe-shell{height:clamp(420px,68vw,590px);margin:0 auto}
+ .world-menu-layout .complementary-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:24px auto 0;padding:0;border-left:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+ .world-menu-layout .menu-category,.world-menu-layout .menu-category:first-child,.world-menu-layout .menu-category:last-child{padding:22px 18px;border-bottom:0;border-right:1px solid var(--line)}
+ .world-menu-layout .menu-category:last-child{border-right:0}
+ .world-menu-layout .menu-category h3{font-size:21px}
+}
+@media(max-width:620px){
+ .world-menu-layout .globe-shell{height:clamp(350px,100vw,455px);max-width:none;width:calc(100% + 2 * var(--pad));margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad))}
+ .world-menu-layout .complementary-menu{display:block;max-width:460px;margin:24px auto 0}
+ .world-menu-layout .menu-category,.world-menu-layout .menu-category:first-child,.world-menu-layout .menu-category:last-child{padding:22px 4px;border:0;border-bottom:1px solid var(--line)}
+ .world-menu-layout .menu-category:last-child{border-bottom:0}
+ .world-menu-layout .menu-category h3{font-size:22px}
+ .dish-name{font-size:16px}.dish-desc{font-size:14px}
+}
+
 </style>
 </head>
 <body>
@@ -149,11 +181,13 @@ footer img{width:120px}
 </section>
 <section class="world" id="world">
   <div class="section-head world-heading"><div><h2>DALE LA VUELTA.</h2></div><p class="section-copy">Gira el globo y toca un destino para descubrir su guche.</p></div>
-  <div class="globe-shell" id="globeShell"><canvas id="globe" tabindex="0" aria-label="Globo interactivo. Usa las flechas para girar y Tab para seleccionar un destino."></canvas><div class="marker-layer" id="markerLayer"></div><div class="globe-note"><strong>Arrastra</strong> para girar · Toca un destino para abrir</div></div>
-  <div class="complementary-menu" aria-label="Entrantes, sides y postres">
-    <article class="menu-category"><h3>Entrantes</h3><ul><li>Crispy enokis</li><li>Corn ribs</li><li>Rootslaw</li></ul></article>
-    <article class="menu-category"><h3>Sides</h3><ul><li>Patatas fritas</li><li>Boniato frito</li></ul></article>
-    <article class="menu-category"><h3>Postres</h3><ul><li>Tarta gianduja</li><li>Crème brûlée</li></ul></article>
+  <div class="world-menu-layout">
+    <div class="globe-shell" id="globeShell"><canvas id="globe" tabindex="0" aria-label="Globo interactivo. Usa las flechas para girar y Tab para seleccionar un destino."></canvas><div class="marker-layer" id="markerLayer"></div><div class="globe-note"><strong>Arrastra</strong> para girar · Toca un destino para abrir</div></div>
+    <aside class="complementary-menu" aria-label="Entrantes, sides y postres">
+      <article class="menu-category"><h3>Entrantes</h3><ul><li><strong class="dish-name">Crispy enokis</strong><p class="dish-desc">Enokis crujientes, gochujang y sésamo.</p></li><li><strong class="dish-name">Corn ribs</strong><p class="dish-desc">Maíz, mantequilla cajún, crema agria y cebollino.</p></li><li><strong class="dish-name">Rootslaw</strong><p class="dish-desc">Apionabo y nabo con salsa Green Goddess.</p></li></ul></article>
+      <article class="menu-category"><h3>Sides</h3><ul><li><strong class="dish-name">Patatas fritas</strong><p class="dish-desc">Con salsa tártara de la casa.</p></li><li><strong class="dish-name">Boniato frito</strong><p class="dish-desc">Con mayonesa de sriracha.</p></li></ul></article>
+      <article class="menu-category"><h3>Postres</h3><ul><li><strong class="dish-name">Tarta gianduja</strong><p class="dish-desc">Avellana, chocolate negro y sésamo caramelizado.</p></li><li><strong class="dish-name">Crème brûlée</strong><p class="dish-desc">Vainilla de Madagascar y sirope de arce.</p></li></ul></article>
+    </aside>
   </div>
 </section>
 
